@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.*
+*.local
+.game-build-files.json
+verification-shots
+.DS_Store
+npm-debug.log*
+local.properties
+android/.idea
+android/build
+android/app/build
+*.keystore
+*.jks

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">贪吃蛇掌机</string>
+    <string name="title_activity_main">贪吃蛇掌机</string>
+    <string name="package_name">com.kimi.snakeboy</string>
+    <string name="custom_url_scheme">com.kimi.snakeboy</string>
+</resources>

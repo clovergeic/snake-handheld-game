@@ -1,0 +1,446 @@
+/* 贪吃蛇掌机 —— 复古掌上游戏机外观
+ * 尺寸体系：.console 开启 container-type: inline-size，内部一律用 cqw（容器宽度 1%）
+ * 作为单位，机身随视口等比缩放，天然适配 375px 手机与桌面大屏。 */
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/fonts/PressStart2P.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --px-font: "Press Start 2P", "Courier New", monospace;
+  --body-bg: #16131f;
+  --body-bg-2: #241f31;
+  --shell-1: #e6e6e6;
+  --shell-2: #c9c9c9;
+  --shell-edge: #9d9d9d;
+  --ink: #3c3c46;
+  --bezel: #403454;
+  --bezel-strip: #6a5390;
+  --btn-dark: #2e2e38;
+  --btn-dark-2: #26262e;
+  --lcd-0: #0f380f;
+  --lcd-1: #306230;
+  --lcd-2: #8bac0f;
+  --lcd-3: #9bbc0f;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(58% 42% at 50% 12%, rgba(122, 96, 178, 0.28), transparent 72%),
+    radial-gradient(120% 90% at 50% 110%, rgba(0, 0, 0, 0.5), transparent 60%),
+    linear-gradient(var(--body-bg-2), var(--body-bg));
+  background-attachment: fixed;
+  color: #cfc8e0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.room {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 20px 12px calc(18px + env(safe-area-inset-bottom));
+}
+
+/* ——————————————————————— 机身 ——————————————————————— */
+
+.console {
+  container-type: inline-size;
+  width: min(92vw, 430px);
+  flex-shrink: 0;
+  border-radius: 4cqw 4cqw 7cqw 7cqw / 4cqw 4cqw 9cqw 9cqw;
+  background: linear-gradient(172deg, var(--shell-1) 0%, var(--shell-2) 55%, #b9b9b9 100%);
+  border: 1px solid var(--shell-edge);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.14),
+    0 22px 44px rgba(0, 0, 0, 0.5),
+    0 4px 10px rgba(0, 0, 0, 0.35);
+  padding: 3.4cqw 4cqw 4.4cqw;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* 顶部：电源灯 + 品牌 */
+.c-top {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 0 1cqw 2.6cqw;
+}
+
+.c-led {
+  width: 2.2cqw;
+  height: 2.2cqw;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c8ffd2, #46e06c 55%, #1d8f3c);
+  box-shadow: 0 0 1.6cqw rgba(90, 255, 130, 0.9);
+  animation: led-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes led-breathe {
+  0%, 100% { box-shadow: 0 0 1.2cqw rgba(90, 255, 130, 0.7); }
+  50% { box-shadow: 0 0 2.4cqw rgba(90, 255, 130, 1); }
+}
+
+.c-power {
+  font-family: var(--px-font);
+  font-size: 2.4cqw;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.c-brand {
+  margin-left: auto;
+  font-family: var(--px-font);
+  font-size: 2.8cqw;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.c-brand-cn {
+  font-family: inherit;
+  font-size: 2.2cqw;
+  color: #6a6a76;
+}
+
+/* ——————————————————————— 屏幕框 ——————————————————————— */
+
+.c-bezel {
+  background: linear-gradient(180deg, #463a5e, var(--bezel) 30%, #372c49);
+  border-radius: 2.4cqw 2.4cqw 4cqw 4cqw;
+  padding: 3cqw 4.4cqw 2.2cqw;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.c-bezel-strip {
+  height: 1.2cqw;
+  border-radius: 1cqw;
+  margin-bottom: 2.4cqw;
+  background: linear-gradient(90deg, var(--bezel-strip), #8d74b8 50%, var(--bezel-strip));
+  opacity: 0.85;
+}
+
+.c-screen {
+  position: relative;
+  border-radius: 1.2cqw;
+  overflow: hidden;
+  background: var(--lcd-3);
+  box-shadow:
+    inset 0 0 3cqw rgba(15, 56, 15, 0.35),
+    inset 0 0 0.6cqw rgba(15, 56, 15, 0.5);
+  touch-action: none;
+}
+
+.c-screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 288;
+}
+
+/* HUD 条（叠在屏幕顶部，与游戏内 32px 保留条对齐） */
+.c-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11.12%; /* 32 / 288 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.4cqw;
+  font-family: var(--px-font);
+  font-size: 2.7cqw;
+  color: var(--lcd-0);
+  pointer-events: none;
+}
+
+.c-hud-mid {
+  flex: 1;
+  text-align: center;
+}
+
+.c-hud-mute {
+  font-size: 2.2cqw;
+  color: var(--lcd-1);
+}
+
+/* 玻璃质感：扫描线 + 斜向反光 */
+.c-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 16%, transparent 26%),
+    repeating-linear-gradient(0deg, rgba(15, 56, 15, 0.07) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+.c-bezel-cap {
+  margin-top: 2cqw;
+  text-align: center;
+  font-family: var(--px-font);
+  font-size: 2.1cqw;
+  letter-spacing: 0.18em;
+  color: #b9a8d8;
+  opacity: 0.9;
+}
+
+/* ——————————————————————— 按键区 ——————————————————————— */
+
+.c-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5cqw 1cqw 0;
+}
+
+/* 十字键：3×3 网格 */
+.c-dpad {
+  display: grid;
+  grid-template-areas: ". u ." "l c r" ". d .";
+  grid-template-columns: repeat(3, 11.6cqw);
+  grid-template-rows: repeat(3, 11.6cqw);
+  filter: drop-shadow(0 0.8cqw 0 rgba(0, 0, 0, 0.28));
+}
+
+.c-db {
+  appearance: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #3a3a46, var(--btn-dark) 60%, var(--btn-dark-2));
+  color: #1b1b22;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.c-db svg {
+  width: 4.6cqw;
+  height: auto;
+}
+
+.c-db:active {
+  background: linear-gradient(180deg, var(--btn-dark-2), #22222a);
+  transform: translateY(0.5cqw);
+  filter: brightness(0.9);
+}
+
+.c-db-up { grid-area: u; border-radius: 1.2cqw 1.2cqw 0 0; }
+.c-db-down { grid-area: d; border-radius: 0 0 1.2cqw 1.2cqw; }
+.c-db-left { grid-area: l; border-radius: 1.2cqw 0 0 1.2cqw; }
+.c-db-right { grid-area: r; border-radius: 0 1.2cqw 1.2cqw 0; }
+
+.c-dpad-center {
+  grid-area: c;
+  background: radial-gradient(circle at 40% 35%, #4a4a58, var(--btn-dark) 70%);
+  position: relative;
+}
+
+.c-dpad-center::after {
+  content: "";
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: #1d1d24;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* A / B 圆键 */
+.c-ab {
+  display: flex;
+  align-items: flex-end;
+  gap: 4.4cqw;
+  padding-bottom: 1cqw;
+}
+
+.c-round {
+  appearance: none;
+  width: 13.5cqw;
+  height: 13.5cqw;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 50%;
+  font-family: var(--px-font);
+  font-size: 3.4cqw;
+  color: #f2d7e7;
+  background: radial-gradient(circle at 34% 28%, #b85a8c, #96386b 55%, #6f2350);
+  box-shadow:
+    inset 0 0.6cqw 1cqw rgba(255, 255, 255, 0.3),
+    inset 0 -0.9cqw 1.4cqw rgba(0, 0, 0, 0.35),
+    0 0.9cqw 0 rgba(0, 0, 0, 0.26);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.c-round-a {
+  transform: translateY(-3.4cqw);
+  background: radial-gradient(circle at 34% 28%, #c96a9a, #a53f77 55%, #7c2958);
+}
+
+.c-round:active {
+  transform: translateY(0.6cqw);
+  box-shadow:
+    inset 0 0.6cqw 1cqw rgba(255, 255, 255, 0.22),
+    inset 0 -0.5cqw 1cqw rgba(0, 0, 0, 0.4),
+    0 0.2cqw 0 rgba(0, 0, 0, 0.26);
+}
+
+.c-round-a:active {
+  transform: translateY(-2.6cqw);
+}
+
+/* START / SELECT 药丸键 */
+.c-meta {
+  display: flex;
+  justify-content: center;
+  gap: 6cqw;
+  padding-top: 4.6cqw;
+}
+
+.c-pill {
+  appearance: none;
+  width: 15cqw;
+  height: 3.6cqw;
+  min-height: 20px;
+  border: none;
+  border-radius: 3cqw;
+  background: linear-gradient(180deg, #4a4a58, #33333e);
+  box-shadow:
+    inset 0 0.5cqw 0.8cqw rgba(255, 255, 255, 0.22),
+    inset 0 -0.6cqw 0.8cqw rgba(0, 0, 0, 0.4),
+    0 0.6cqw 0 rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  position: relative;
+  touch-action: manipulation;
+}
+
+.c-pill::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 50%;
+  height: 0.9cqw;
+  min-height: 4px;
+  transform: translateY(-50%);
+  border-radius: 1cqw;
+  background: #1e1e26;
+}
+
+.c-pill:active {
+  transform: translateY(0.5cqw);
+  filter: brightness(0.88);
+}
+
+/* 机身底部：凹槽 + 喇叭孔 */
+.c-bottom {
+  position: relative;
+  padding-top: 5cqw;
+}
+
+.c-groove {
+  display: block;
+  height: 0.7cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.35));
+  margin: 0 6cqw 1.6cqw;
+}
+
+.c-speaker {
+  position: absolute;
+  right: 2cqw;
+  bottom: 0;
+  display: flex;
+  gap: 1.5cqw;
+}
+
+.c-speaker i {
+  width: 1.1cqw;
+  height: 7cqw;
+  min-height: 16px;
+  border-radius: 1cqw;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.16));
+  transform: rotate(24deg);
+}
+
+/* ——————————————————————— 提示文案 ——————————————————————— */
+
+.hints {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #b3aacb;
+  max-width: 560px;
+}
+
+.hints p {
+  margin: 2px 0;
+}
+
+.hints strong {
+  color: #e8e2f5;
+  font-weight: 600;
+}
+
+.hints-dim {
+  font-size: 12px;
+  color: #7d749a;
+}
+
+/* 可访问性：清晰的焦点环 + 动效降级 */
+:focus-visible {
+  outline: 2px solid #d9c8ff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-led {
+    animation: none;
+  }
+  .c-round:active,
+  .c-db:active,
+  .c-pill:active {
+    transform: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .hints {
+    font-size: 12px;
+  }
+}
